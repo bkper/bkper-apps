@@ -81,7 +81,7 @@ Bookbot's suggestions are recorded on drafts as internal properties (suffixed wi
 |---|---|
 | `bookbot_credit_account_id_` | ID of the suggested credit account |
 | `bookbot_debit_account_id_` | ID of the suggested debit account |
-| `bookbot_confidence_` | Bkper AI's confidence when it ranked several accounts, at least `0.95`; `1.00` when similar transactions all used the same account |
+| `bookbot_confidence_` | Bkper AI's confidence when it ranked several accounts, at least `0.97`; `1.00` when similar transactions all used the same account |
 | `bookbot_discovered_properties_` | Keys of the properties copied from history |
 
 Drafts from before November 2026 carry these as `agent_credit_account_id_`, `agent_debit_account_id_`, and `agent_discovered_properties_`; Bookbot still reads them and renames them when it updates the draft. Bookbot no longer records the matched key term: when it fills an account, it removes `bookbot_description_part_` or `agent_description_part_` from the draft.

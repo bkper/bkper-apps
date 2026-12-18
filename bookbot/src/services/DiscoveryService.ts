@@ -23,7 +23,7 @@ const NUMBER_OF_TRANSACTIONS = 15;
  * Jev's least confidence for a suggestion. On real Books, picks below it were wrong too often:
  * no suggestion is better than a wrong one.
  */
-const MIN_JEV_CONFIDENCE = 0.95;
+const MIN_JEV_CONFIDENCE = 0.97;
 const MIN_PROPERTY_DISCOVERY_TRANSACTIONS = 2;
 
 /** The API reads every apostrophe in a query as a double quote, so a search term holding either cannot be parsed. */

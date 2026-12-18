@@ -627,8 +627,8 @@ describe('Discovery', () => {
             expect(new Set(terms)).toEqual(new Set(['roupa do rei', 'rei d a grecia']));
         });
 
-        it('asks Jev to rank the Accounts when one part finds several, and fills its choice at 0.95 confidence or more', async () => {
-            const { chooser, choose } = fixedChooser({ choice: 'To: Auto Repair', confidence: 0.95 });
+        it('asks Jev to rank the Accounts when one part finds several, and fills its choice at 0.97 confidence or more', async () => {
+            const { chooser, choose } = fixedChooser({ choice: 'To: Auto Repair', confidence: 0.97 });
             const draft = createMockTransaction('o rato roeu a roupa do rei', mockAccounts.get('bank_id')!);
 
             const result = await new Discovery(contextWith(chooser)).discover(draft);
@@ -637,18 +637,18 @@ describe('Discovery', () => {
             expect(result.discovered).toBe(true);
             expect(draft.payload.debitAccount?.id).toBe('auto_repair_id');
             expect(draft.getProperty('bookbot_debit_account_id_')).toBe('auto_repair_id');
-            expect(draft.getProperty('bookbot_confidence_')).toBe('0.95');
+            expect(draft.getProperty('bookbot_confidence_')).toBe('0.97');
             expect(result.dataSet?.map(transaction => transaction.getDescription())).toEqual(['o rato roeu a roupa do rei da grecia']);
         });
 
-        it('suggests nothing below 0.95 confidence and stops, without trying broader searches', async () => {
-            // On real Books, Jev's picks below 0.95 were wrong too often: no suggestion is better than a wrong one.
+        it('suggests nothing below 0.97 confidence and stops, without trying broader searches', async () => {
+            // On real Books, Jev's picks below 0.97 were wrong too often: no suggestion is better than a wrong one.
             const listTransactions = spyOn(mockBook, 'listTransactions');
             let searchesWhenAsked = 0;
-            const { chooser, choose } = fixedChooser({ choice: 'To: Auto Repair', confidence: 0.94 });
+            const { chooser, choose } = fixedChooser({ choice: 'To: Auto Repair', confidence: 0.96 });
             choose.mockImplementation(async () => {
                 searchesWhenAsked = listTransactions.mock.calls.length;
-                return { choice: 'To: Auto Repair', confidence: 0.94 };
+                return { choice: 'To: Auto Repair', confidence: 0.96 };
             });
             const draft = createMockTransaction('o rato roeu a roupa do rei', mockAccounts.get('bank_id')!);
 
